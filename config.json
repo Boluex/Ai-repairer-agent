@@ -1,0 +1,14 @@
+{
+  "os_type": "linux",
+  "ai_backend": "ollama",
+  "ollama_model": "qwen3:4b",
+  "use_gpu": true,
+  "rust_executor_path": "./rust_executor/target/release/rust_executor",
+  "notes_file": "notes.txt",
+  "plan_file": "action_plan.json",
+  "logs_dir": "logs",
+  "knowledge_base_dir": "knowledge_base",
+  "search_results_count": 5,
+  "default_timeout": 300,
+  "openai_api_key": ""
+}

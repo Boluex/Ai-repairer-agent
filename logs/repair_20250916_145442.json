@@ -1,0 +1,48 @@
+{
+  "software": "GIMP",
+  "issue": "wont launch on ubuntu",
+  "plan": {
+    "software": "GIMP",
+    "issue": "wont launch on ubuntu",
+    "attempts": [
+      {
+        "id": 1,
+        "description": "Verify installation and reinstall",
+        "actions": [
+          {
+            "action_type": "command",
+            "value": "sudo apt install --reinstall gimp"
+          },
+          {
+            "action_type": "command",
+            "value": "sudo apt install --reinstall gimp-data"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "description": "Check for missing dependencies",
+        "actions": [
+          {
+            "action_type": "command",
+            "value": "sudo apt install libgomp1 libgl1 libx11-xcb1 libxext6 libxrender1 libxrandr2 libxinerama1 libxcursor1 libxcomposite1 libxdamage1 libxfixes3 libx11-6 libglu1-mesa libgl1-mesa-glx libgl1-mesa-dri libgl1-mesa-dev libsm6 libxau6 libxdmcp6 libx11-dev libxext-dev libxrender-dev libxrandr-dev libxinerama-dev libxcursor-dev libxcomposite-dev libxdamage-dev libxfixes-dev libglu1-mesa-dev libgl1-mesa-dev libgl1-mesa-glx-dev libgl1-mesa-dri-dev"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "description": "Check desktop entry file",
+        "actions": [
+          {
+            "action_type": "command",
+            "value": "sudo update-desktop-database /usr/share/applications"
+          },
+          {
+            "action_type": "command",
+            "value": "sudo systemctl restart gdm3"
+          }
+        ]
+      }
+    ]
+  }
+}

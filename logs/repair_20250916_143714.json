@@ -1,0 +1,44 @@
+{
+  "software": "GIMP",
+  "issue": "wont launch on ubuntu",
+  "plan": {
+    "software": "GIMP",
+    "issue": "wont launch on ubuntu",
+    "attempts": [
+      {
+        "id": 1,
+        "description": "Clear cache and reinstall",
+        "actions": [
+          {
+            "action_type": "delete_folder",
+            "value": "/home/user/.cache/gimp"
+          },
+          {
+            "action_type": "command",
+            "value": "sudo apt remove --purge gimp && sudo apt install gimp"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "description": "Check for dependency issues",
+        "actions": [
+          {
+            "action_type": "command",
+            "value": "sudo apt-get -f install"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "description": "Verify graphics drivers",
+        "actions": [
+          {
+            "action_type": "command",
+            "value": "sudo apt install libgl1-mesa-glx"
+          }
+        ]
+      }
+    ]
+  }
+}
